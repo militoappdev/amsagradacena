@@ -144,6 +144,34 @@ export const INSTRUMENTOS = [
     timbre: "tuba",
     registro: "Fa1 – Fa4",
   },
+  // El bombardino (bombardino/euphonium) es un instrumento en Si♭: su
+  // fundamental abierta es Si♭1 (34), como el trombón en Si♭. La parte "en Do"
+  // se lee en clave de Fa y suena tal cual (concierto); la parte "en Si♭" va en
+  // clave de Sol y suena una 9a menor más grave de lo escrito.
+  {
+    id: "bombardino-do",
+    nombre: "Bombardino en Do",
+    corto: "bombardino en Do",
+    grupo: "Bombardino",
+    base: 34,
+    transp: 0,
+    clave: "bass",
+    programa: 58,
+    timbre: "bombardino",
+    registro: "Mi2 – Si♭4",
+  },
+  {
+    id: "bombardino-sib",
+    nombre: "Bombardino en Si♭",
+    corto: "bombardino en Si♭",
+    grupo: "Bombardino",
+    base: 34,
+    transp: -14,
+    clave: "treble",
+    programa: 58,
+    timbre: "bombardino",
+    registro: "Fa3 – Si♭5 (escrito)",
+  },
 ];
 
 export const INSTRUMENTO_POR_DEFECTO = "trombon-do";

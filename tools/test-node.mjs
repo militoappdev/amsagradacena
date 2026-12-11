@@ -2,7 +2,7 @@ import fs from "node:fs";
 import { openDocument, readPage } from "../public/src/core/read.js";
 import { analyzePage } from "../public/src/core/analyze.js";
 import { fingeringFor } from "../public/src/core/fingering.js";
-import { layoutLabels } from "../public/src/core/annotate.js";
+import { layoutLabels, METRICAS } from "../public/src/core/annotate.js";
 
 const pdf = process.argv[2];
 const base = Number(process.argv[3] || 36);
@@ -33,7 +33,7 @@ let tapados = 0;
 for (const l of labels) {
   const d = {
     x0: l.rect.x0 + 0.4, x1: l.rect.x1 - 0.4,
-    y0: l.rect.y0 + 0.2, y1: l.rect.y0 + l.digits.length * 6.3 - 0.6,
+    y0: l.rect.y0 + 0.2, y1: l.rect.y0 + l.digits.length * METRICAS.LEAD - 0.6,
   };
   if (tinta.some((b) => d.x0 < b.x1 && d.x1 > b.x0 && d.y0 < b.y1 && d.y1 > b.y0)) tapados++;
 }

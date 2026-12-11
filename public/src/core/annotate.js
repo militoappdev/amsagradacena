@@ -2,12 +2,16 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { digitacionDe, instrumento } from "./fingering.js";
 
-const FS = 6.4;
-const LEAD = 6.3;
-const BANDA = 12.0; // linea base del primer digito, medida desde la linea inferior
-const ANCHO_DIG = 3.7;
+const FS = 8.4; // cuerpo de cada digito (antes 6.4; +2 pt)
+const LEAD = 8.3; // separacion entre digitos apilados
+const BANDA = 15.8; // linea base del primer digito, medida desde la linea inferior
+const ANCHO_DIG = 4.9;
+const PASO = LEAD * 0.5; // salto al esquivar otra etiqueta
 const TOPE_VIGA = 6; // descenso maximo extra para esquivar vigas
 const MARGEN = 1.4;
+
+/** Metricas de la digitacion (para pruebas y utilidades). */
+export const METRICAS = { FS, LEAD, BANDA, ANCHO_DIG };
 
 const intersects = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 
@@ -118,8 +122,8 @@ export function layoutLabels(result, page, { instrumento: inst = "trombon-do" } 
     for (let k = 0; k < 6; k++) {
       const hit = labels.filter((l) => l.sys === n.sys && intersects(l.rect, r));
       if (!hit.length) break;
-      if (r.y1 + 3.2 > limite) break;
-      r = { x0: r.x0, x1: r.x1, y0: r.y0 + 3.2, y1: r.y1 + 3.2 };
+      if (r.y1 + PASO > limite) break;
+      r = { x0: r.x0, x1: r.x1, y0: r.y0 + PASO, y1: r.y1 + PASO };
     }
     labels.push({ sys: n.sys, rect: r, digits: f, note: n });
   }

@@ -53,6 +53,7 @@ export const TIMBRES = {
   trombon: { brillo: 1, formante: 1150, ataque: 1 },
   trompeta: { brillo: 1.5, formante: 1650, ataque: 0.8 },
   corneta: { brillo: 1.3, formante: 1400, ataque: 0.9 },
+  bombardino: { brillo: 0.82, formante: 900, ataque: 1.2 },
   tuba: { brillo: 0.62, formante: 640, ataque: 1.35 },
 };
 const timbreDe = (t) => (typeof t === "string" ? TIMBRES[t] : t) || TIMBRES.trombon;

@@ -30,6 +30,8 @@ En **Ajustes y elección de instrumento** (siempre a la vista, antes de subir el
 | Corneta en Si♭ | escrito | suena 2 semitonos más grave | Sol |
 | Tuba en Do | tal cual suena | — | Fa |
 | Tuba en Si♭ | tal cual suena | — | Fa |
+| Bombardino en Do | tal cual suena | — | Fa |
+| Bombardino en Si♭ | escrito | suena 2 octavas más grave | Sol |
 
 La digitación se calcula siempre con la nota real y la fundamental del instrumento, así que el número que aparece es el que se toca. En los instrumentos transpositores el **MIDI y el audio suenan en Do** (como un piano), no como la parte escrita.
 
