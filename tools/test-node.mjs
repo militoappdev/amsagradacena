@@ -31,9 +31,10 @@ const tinta = (page.fills || [])
   .map((f) => f.box);
 let tapados = 0;
 for (const l of labels) {
+  const baseY = l.rect.y0 + METRICAS.FS * 0.8;
   const d = {
-    x0: l.rect.x0 + 0.4, x1: l.rect.x1 - 0.4,
-    y0: l.rect.y0 + 0.2, y1: l.rect.y0 + l.digits.length * METRICAS.LEAD - 0.6,
+    x0: l.rect.x0 + METRICAS.PAD, x1: l.rect.x1 - METRICAS.PAD,
+    y0: l.rect.y0, y1: baseY + (l.digits.length - 1) * METRICAS.LEAD + 0.5,
   };
   if (tinta.some((b) => d.x0 < b.x1 && d.x1 > b.x0 && d.y0 < b.y1 && d.y1 > b.y0)) tapados++;
 }

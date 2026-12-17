@@ -30,8 +30,10 @@ export function buildMidi(events, { bpm = 72, ppq = 480, program = 56, channel =
 
   const track = [];
   const tpush = (...xs) => track.push(...xs);
-  const meta = (type, data) => {
-    tpush(0xff, type, ...varint(data.length), ...data);
+  // Cada evento SMF va precedido de su delta-time; sin el inicial los
+  // reproductores estrictos rompen la pista y el archivo no suena.
+  const meta = (type, data, dt = 0) => {
+    tpush(...varint(dt), 0xff, type, ...varint(data.length), ...data);
   };
   const tempo = Math.round(60000000 / bpm);
   meta(0x03, [...name].map((c) => c.charCodeAt(0)));
